@@ -364,3 +364,262 @@ git clone https://github.com/vltanh/formalize-math-paper.git
 
 ---
 *Tệp danh mục nguồn của dự án Language. Cập nhật dần theo quá trình khảo cứu và kiểm chứng.*
+
+
+## 14. NGUỒN CÓ THỂ TỰ ĐỘNG TRUY VẤN, TẢI VÀ PHÂN TÍCH
+
+> **Yêu cầu mới của dự án:** ưu tiên nguồn mà chương trình/Agent có thể lấy dữ liệu bằng API, tải tập dữ liệu, truy cập kho mã nguồn hoặc thu thập trang theo quy tắc cho phép. Không xếp một trang chỉ có giao diện đọc thủ công ngang hàng với nguồn có API hoặc dữ liệu tải hàng loạt.
+
+### 14.1. Phân loại khả năng truy cập — bắt buộc gắn nhãn
+
+| Nhãn | Kiểu nguồn | Agent có thể làm gì? | Ưu tiên |
+|---|---|---|---|
+| A — API | API công khai/có khóa | Tìm kiếm, lọc, phân trang, lấy dữ liệu có cấu trúc | Cao nhất |
+| B — DATASET | Tệp dữ liệu tải hàng loạt: CSV, TSV, JSON, XML, RDF, CLDF, Parquet | Tải, lưu cục bộ, phân tích hàng loạt | Cao nhất |
+| C — REPOSITORY | Git, GitHub, kho mã nguồn | Quét cây thư mục, đọc README/SKILL.md, tải mã và tài liệu | Cao |
+| D — CRAWL | Chỉ mục web hoặc bộ máy thu thập được phép | Tìm URL, tải trang, trích nội dung theo giới hạn | Có điều kiện |
+| E — BROWSER | Trang chỉ có giao diện web | Dùng trình duyệt tự động khi được phép; đọc, tìm, điều hướng | Dự phòng |
+| F — MANUAL | Sách, bài viết hoặc trang chỉ đọc thủ công | Chỉ dùng khi không có cách truy cập máy đọc được | Thấp |
+
+Mỗi nguồn trong danh mục nên có các trường: `access_type`, `endpoint_or_download`, `format`, `authentication`, `pagination`, `rate_limit`, `license`, `automation_notes`.
+
+### 14.2. API và tập dữ liệu ngôn ngữ học — ưu tiên cao
+
+- **PHOIBLE**
+  - Trang dữ liệu: https://phoible.org/download
+  - Kho dữ liệu: https://github.com/phoible/dev
+  - Kiểu truy cập: DATASET / REPOSITORY.
+  - Có dữ liệu CSV và bản CLDF; dùng để truy vấn hệ thống âm vị, âm vị và đặc trưng âm.
+  - Nên tải bản phát hành đã công bố thay vì tùy tiện dùng nhánh phát triển. Giấy phép dữ liệu cần được ghi nhận theo bản phát hành.
+- **WALS**
+  - Trang tải: https://wals.info/download
+  - Kho dữ liệu: https://github.com/cldf-datasets/wals
+  - Kiểu truy cập: DATASET / REPOSITORY.
+  - Dữ liệu CLDF về đặc điểm cấu trúc ngôn ngữ; có thể tải và phân tích bằng chương trình.
+  - Bản dữ liệu WALS được công bố theo CC BY 4.0; vẫn phải ghi trích dẫn nguồn gốc.
+- **Glottolog**
+  - Trang tải: https://glottolog.org/download
+  - Kho dữ liệu: https://github.com/glottolog/glottolog
+  - Kiểu truy cập: DATASET / REPOSITORY.
+  - Có các bản tải CSV, RDF, SQL và CLDF; phục vụ phân loại ngôn ngữ, họ ngôn ngữ, phương ngữ và thư mục tài liệu.
+- **CLDF**
+  - Chuẩn: https://cldf.clld.org/
+  - Kiểu truy cập: DATA FORMAT / SOFTWARE.
+  - Dùng để đọc, kiểm tra và trao đổi dữ liệu ngôn ngữ học liên ngôn ngữ.
+- **Universal Dependencies**
+  - Trang dữ liệu: https://universaldependencies.org/
+  - Kho dữ liệu: https://github.com/UniversalDependencies
+  - Kiểu truy cập: DATASET / REPOSITORY.
+  - Có cây cú pháp và dữ liệu gán nhãn hình thái/cú pháp; phải kiểm tra giấy phép từng treebank.
+- **OPUS**
+  - Trang: https://opus.nlpl.eu/
+  - Kho mã: https://github.com/Helsinki-NLP/OpusTools
+  - Kiểu truy cập: DATASET / DOWNLOAD.
+  - Kho ngữ liệu song song và công cụ tải/xử lý; rất hữu ích cho đối chiếu Nga–Việt–Latin, nhưng phải kiểm tra giấy phép và nguồn của từng bộ ngữ liệu.
+- **Hugging Face Datasets**
+  - Trang tài liệu: https://huggingface.co/docs/datasets/
+  - API Hub: https://huggingface.co/docs/hub/api
+  - Kiểu truy cập: API / DATASET.
+  - Có thể tìm, xem thẻ dữ liệu, tải hoặc đọc theo luồng bằng thư viện hỗ trợ; mỗi bộ dữ liệu có giấy phép và điều kiện riêng.
+
+### 14.3. API tra cứu tri thức và bách khoa
+
+- **Wikidata SPARQL**
+  - Tài liệu: https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service
+  - Điểm truy vấn: https://query.wikidata.org/sparql
+  - Kiểu truy cập: API.
+  - Truy vấn dữ liệu có cấu trúc bằng SPARQL; phù hợp tạo mạng lưới khái niệm, thực thể, quan hệ và đa ngôn ngữ.
+  - Không dùng SPARQL để thay thế tìm kiếm văn bản mờ hoặc tải khối dữ liệu quá lớn; cân nhắc bản dump khi cần dữ liệu quy mô lớn.
+- **MediaWiki Action API**
+  - Tài liệu: https://www.mediawiki.org/wiki/API:Main_page
+  - Kiểu truy cập: API.
+  - Có thể tìm trang, lấy nội dung, liên kết, thể loại và siêu dữ liệu từ các wiki chạy MediaWiki. Mỗi wiki có điểm API riêng, thường là `/w/api.php`.
+- **Wikipedia dumps**
+  - Trang: https://dumps.wikimedia.org/
+  - Kiểu truy cập: DATASET.
+  - Dùng khi cần phân tích hàng loạt; không nên quét từng trang nếu đã có bản dump phù hợp.
+
+### 14.4. API tìm kiếm công trình khoa học và siêu dữ liệu học thuật
+
+- **OpenAlex**
+  - Tài liệu API: https://help.openalex.org/api/
+  - Điểm API: https://api.openalex.org/
+  - Kiểu truy cập: API.
+  - Tìm công trình, tác giả, tạp chí, cơ sở nghiên cứu, chủ đề; hỗ trợ lọc, phân trang và trả JSON. Có thể dùng cơ bản không cần khóa; quy mô lớn cần tuân thủ điều kiện khóa và giới hạn hiện hành.
+- **Crossref REST API**
+  - Tài liệu: https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+  - Điểm API: https://api.crossref.org/
+  - Kiểu truy cập: API.
+  - Tra DOI, tiêu đề, tác giả, tạp chí, năm, giấy phép và siêu dữ liệu công bố; trả JSON.
+- **NCBI E-utilities / PubMed**
+  - Tài liệu: https://ncbi.nlm.nih.gov/home/develop/api/
+  - Hướng dẫn: https://eutilities.github.io/site/
+  - Kiểu truy cập: API.
+  - Tìm và lấy dữ liệu từ PubMed, PMC và các cơ sở dữ liệu NCBI; tuân thủ giới hạn tốc độ và hướng dẫn sử dụng.
+- **Europe PMC REST API**
+  - Tài liệu: https://dev.europepmc.org/RestfulWebService
+  - Kiểu truy cập: API.
+  - Tìm bài báo, bản tóm tắt, dữ liệu toàn văn thuộc phạm vi truy cập mở và thông tin liên quan.
+- **Zenodo REST API**
+  - Tài liệu: https://developers.zenodo.org/
+  - Kiểu truy cập: API / DATASET.
+  - Tìm bản ghi nghiên cứu, phiên bản dữ liệu và tải tệp đính kèm.
+- **arXiv API**
+  - Tài liệu: https://info.arxiv.org/help/api/
+  - Kiểu truy cập: API.
+  - Tìm bài nghiên cứu và lấy siêu dữ liệu; việc tải/toàn văn phải tuân thủ điều khoản của arXiv và giấy phép bài viết.
+
+### 14.5. API dữ liệu khoa học và xã hội
+
+- **World Bank API**
+  - Tài liệu: https://datahelpdesk.worldbank.org/knowledgebase/topics/125589-developer-information
+  - Kiểu truy cập: API.
+  - Dữ liệu kinh tế, dân số, giáo dục, phát triển và xã hội; có thể truy vấn theo quốc gia, chỉ số và thời gian.
+- **OECD SDMX API**
+  - Tài liệu: https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html
+  - Kiểu truy cập: API.
+  - Truy vấn dữ liệu thống kê có cấu trúc theo chuẩn SDMX; cần tuân thủ điều khoản và giới hạn truy cập.
+- **Our World in Data**
+  - Trang dữ liệu: https://ourworldindata.org/
+  - Kho dữ liệu: https://github.com/owid
+  - Kiểu truy cập: DATASET / REPOSITORY.
+  - Nhiều bộ dữ liệu có thể tải và xử lý; kiểm tra nguồn gốc và giấy phép từng biểu đồ/bộ dữ liệu.
+- **NASA Open APIs**
+  - Tài liệu: https://api.nasa.gov/
+  - Kiểu truy cập: API.
+  - Dữ liệu thiên văn, Trái Đất và khoa học không gian; một số dịch vụ yêu cầu khóa miễn phí.
+- **PubChem PUG REST**
+  - Tài liệu: https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest
+  - Kiểu truy cập: API.
+  - Tra cứu hợp chất, cấu trúc hóa học và thuộc tính hóa học.
+
+### 14.6. Kho mã nguồn và kỹ năng có thể quét tự động
+
+Agent phải dùng Git hoặc GitHub API để đọc toàn bộ cây thư mục và nội dung cần thiết, thay vì chỉ mở trang chủ kho.
+
+- GitHub REST API — tài liệu: https://docs.github.com/en/rest
+- GitHub Search API — tài liệu: https://docs.github.com/en/rest/search/search
+- GitHub Git Trees API — tài liệu: https://docs.github.com/en/rest/git/trees
+- GitHub Contents API — tài liệu: https://docs.github.com/en/rest/repos/contents
+- Git CLI — tài liệu: https://git-scm.com/docs
+
+Quy trình quét kho:
+1. Lấy thông tin kho, nhánh mặc định, giấy phép và trạng thái lưu trữ.
+2. Lấy cây thư mục đệ quy.
+3. Tìm tất cả tệp `SKILL.md`, `README.md`, `AGENTS.md`, tệp hướng dẫn và tài liệu tham chiếu.
+4. Đọc nội dung có chọn lọc; không chỉ dựa vào mô tả trên trang chủ.
+5. Ghi rõ đường dẫn tệp, phiên bản/commit và giấy phép.
+6. Phân tích cấu trúc kỹ năng, công cụ phụ thuộc, lệnh cài đặt và nền tảng tương thích.
+7. Chỉ đề xuất tích hợp sau khi đã đọc và kiểm tra kỹ năng.
+
+Các kho kỹ năng cần khảo sát theo quy trình trên:
+- https://github.com/jwynia/agent-skills
+- https://github.com/Votee-AI/magic-agent-skills
+- https://github.com/Ryukijano/agent-skills
+- https://github.com/PositiveLoss/math-skills
+- https://github.com/tdupu/agent-skills-public
+- https://github.com/VeryMath/AI4Math-Lean-Agents
+- https://github.com/vltanh/formalize-math-paper
+- https://github.com/amelieloher/math-paper-skills
+- https://github.com/BuildHarbor/sciagent-skills
+- https://github.com/KalarisLabs/research-agent-skills
+- https://github.com/UMich-FATML/claude-scientific-skills
+- https://github.com/AwaWeii/kdense_scientific-agent-skills
+
+Danh sách trên là mục tiêu khảo sát, không khẳng định mọi kho còn hoạt động hoặc mọi kỹ năng đều phù hợp. Phải xác minh trực tiếp trước khi dùng.
+
+### 14.7. Thu thập web khi không có API hoặc dữ liệu tải xuống
+
+- **Common Crawl Index**
+  - Chỉ mục: https://index.commoncrawl.org/
+  - Hướng dẫn: https://commoncrawl.org/get-started
+  - Kiểu truy cập: CRAWL / BULK DATA.
+  - Tìm bản ghi URL trong các đợt thu thập web và tải dữ liệu WARC tương ứng; không phải công cụ tìm kiếm nội dung tức thời cho mọi trang.
+- **Internet Archive**
+  - API tài liệu: https://archive.org/developers/
+  - Kiểu truy cập: API / DATASET.
+  - Tìm và lấy siêu dữ liệu, tệp số hóa theo điều kiện truy cập của từng tài liệu.
+- **Trang web thông thường**
+  - Chỉ dùng trình duyệt tự động hoặc bộ lấy nội dung khi trang cho phép.
+  - Kiểm tra điều khoản sử dụng, robots.txt, giới hạn tốc độ, bản quyền, đăng nhập và nội dung cá nhân.
+  - Không vượt CAPTCHA, paywall, đăng nhập, hạn chế kỹ thuật hoặc cơ chế kiểm soát truy cập.
+  - Nếu bị chặn, tìm API chính thức, bản tải dữ liệu, bản lưu trữ hợp pháp hoặc nguồn thay thế; không cố né biện pháp bảo vệ.
+
+### 14.8. Công cụ thực thi mà Agent cần có
+
+Chỉ có danh sách URL là chưa đủ. Môi trường chạy Agent phải có ít nhất một cách truy cập mạng và một cách xử lý dữ liệu:
+
+- HTTP client: Python `requests` hoặc `httpx`, hay công cụ tương đương.
+- Git: clone, fetch, checkout, đọc lịch sử và phiên bản.
+- Bộ phân tích dữ liệu: Python, pandas, CSV/JSON/XML/SQLite.
+- Bộ đọc tài liệu: PDF, HTML, Markdown, DOCX và các định dạng nghiên cứu phổ biến.
+- Trình duyệt tự động: Playwright hoặc công cụ trình duyệt tương đương, chỉ dùng khi API/tệp dữ liệu không có và trang cho phép.
+- Tích hợp công cụ: MCP hoặc công cụ tương đương để Agent gọi tìm kiếm, tải, đọc và xử lý.
+- Lưu trữ kết quả: thư mục dữ liệu thô, dữ liệu đã chuẩn hóa, siêu dữ liệu nguồn và nhật ký thu thập.
+
+**Đối với Junie Lite trong RustRover:** phải kiểm tra khả năng mạng, quyền chạy lệnh, quyền ghi tệp và công cụ/MCP thực tế đang được cấu hình. Không được giả định rằng Junie có thể tự quét Internet chỉ vì URL nằm trong tệp Markdown. Nếu thiếu quyền hoặc công cụ, Agent phải báo rõ phần nào không thể thực thi và nêu điều kiện còn thiếu.
+
+### 14.9. Quy trình tự động thu thập chuẩn
+
+1. Nhận câu hỏi nghiên cứu và tách thành các chủ đề/từ khóa.
+2. Chọn nguồn theo thứ tự: API → dữ liệu tải hàng loạt → Git/repository → crawl hợp lệ → browser → thủ công.
+3. Truy vấn theo phân trang, giới hạn tốc độ và khoảng thời gian; lưu tham số truy vấn.
+4. Tải dữ liệu gốc vào `data/raw/`, không sửa bản gốc.
+5. Trích xuất nội dung và chuẩn hóa vào `data/processed/`.
+6. Khử trùng lặp bằng DOI, URL chuẩn, mã bản ghi hoặc hàm băm.
+7. Ghi siêu dữ liệu và xuất xứ vào `data/metadata/`.
+8. Phân tích, đối chiếu nhiều nguồn và đánh dấu thông tin mâu thuẫn.
+9. Tạo báo cáo có liên kết tới tài liệu gốc, ngày truy cập, giấy phép và mức độ tin cậy.
+10. Chỉ đưa kết luận đã kiểm chứng vào tri thức dự án; giữ nguyên trạng thái chưa xác minh đối với dữ liệu thiếu căn cứ.
+
+Cấu trúc dữ liệu gợi ý:
+
+```text
+data/
+├── raw/           # Bản gốc tải về, không chỉnh sửa
+├── processed/     # Dữ liệu đã chuẩn hóa
+├── metadata/      # Nguồn, giấy phép, ngày lấy, tham số truy vấn
+├── corpus/        # Ngữ liệu ngôn ngữ
+├── papers/        # Bài báo được phép lưu
+└── reports/       # Báo cáo khảo sát và kiểm chứng
+```
+
+### 14.10. Tiêu chí chấp nhận một nguồn tự động
+
+Một nguồn chỉ được đánh dấu **AUTOMATION-READY** khi đã xác minh được:
+- Có API, dữ liệu tải xuống, kho Git hoặc cách lấy nội dung hợp lệ.
+- Agent thực hiện được ít nhất một thao tác đọc/tìm/tải thực tế.
+- Định dạng dữ liệu và cách phân trang đã được xác định.
+- Có thể nhận diện nguồn gốc, phiên bản hoặc thời điểm dữ liệu.
+- Đã ghi nhận giấy phép, điều khoản và giới hạn truy cập.
+- Có ví dụ truy vấn hoặc lệnh chạy đã thử thành công.
+
+Nếu mới chỉ có URL hoặc tài liệu hướng dẫn mà chưa thử truy cập, phải đánh dấu **NOT TESTED**, không được gọi là đã tích hợp.
+
+### 14.11. Lệnh kiểm tra kết nối mẫu
+
+Các lệnh này chỉ kiểm tra khả năng kết nối tới điểm cuối; không tự động tải toàn bộ dữ liệu.
+
+```bash
+# Kiểm tra API OpenAlex
+curl -L "https://api.openalex.org/works?search=phonology&per_page=3"
+
+# Kiểm tra API Crossref
+curl -L "https://api.crossref.org/works?query.title=phonology&rows=3"
+
+# Kiểm tra Wikidata SPARQL
+curl -G "https://query.wikidata.org/sparql" \
+  --data-urlencode 'query=SELECT ?item ?itemLabel WHERE { ?item wdt:P31 wd:Q34770 . SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } } LIMIT 3' \
+  -H "Accept: application/sparql-results+json"
+
+# Kiểm tra dữ liệu PHOIBLE
+git clone --depth 1 https://github.com/phoible/dev.git
+
+# Kiểm tra dữ liệu WALS
+git clone --depth 1 https://github.com/cldf-datasets/wals.git
+
+# Kiểm tra cây kho Agent Skills
+git clone --depth 1 https://github.com/jwynia/agent-skills.git
+```
+
+---

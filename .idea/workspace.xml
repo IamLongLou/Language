@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="CargoProjects">
+    <cargoProject FILE="$PROJECT_DIR$/Cargo.toml">
+      <package file="$PROJECT_DIR$">
+        <feature name="default" enabled="true" />
+      </package>
+    </cargoProject>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="96599804-fefe-4102-b5ec-27f7e0e452f4" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.junie/skills/conlang-quad-fusion/SKILL.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/grammar/rules.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lexicon/dictionary.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/phonology/sounds.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/samples/texts.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sources/high-valyrian-20.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sources/latin-20.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sources/russian-35.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/sources/vietnamese-25.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="NpDzBK1L" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.7402723634891562E-93" />
+      <entry key="MS500" value="3.001043812523676E-19" />
+      <entry key="S2" value="5.644619864531716E-5" />
+      <entry key="S5" value="0.09276483020765071" />
+      <entry key="S10" value="1.7929914304247203" />
+      <entry key="S30" value="23.949235280003098" />
+      <entry key="S60" value="53.64753221533455" />
+      <entry key="M2" value="82.68614780351038" />
+      <entry key="M5" value="108.21986551111866" />
+      <entry key="M10" value="118.56425893982903" />
+      <entry key="M15" value="122.2490860377512" />
+      <entry key="M30" value="126.05947409426358" />
+      <entry key="H1" value="128.01317699203412" />
+      <entry key="H2" value="129.00241127424286" />
+      <entry key="H4" value="129.50015664230978" />
+      <entry key="D1" value="129.91654668018" />
+      <entry key="W1" value="129.9880745141419" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.41465977290722084" />
+      <entry key="MS500" value="0.8385681844409312" />
+      <entry key="S2" value="0.9569951622720351" />
+      <entry key="S5" value="1.0746447275421631" />
+      <entry key="S10" value="2.7772787494505544" />
+      <entry key="S30" value="24.919064376829404" />
+      <entry key="S60" value="54.61714613178852" />
+      <entry key="M2" value="83.66362650647811" />
+      <entry key="M5" value="109.20829165550671" />
+      <entry key="M10" value="119.55795263359946" />
+      <entry key="M15" value="123.24475847664388" />
+      <entry key="M30" value="127.05724652526622" />
+      <entry key="H1" value="129.01204685243076" />
+      <entry key="H2" value="130.00184206355314" />
+      <entry key="H4" value="130.49987099515818" />
+      <entry key="D1" value="130.91649892706388" />
+      <entry key="W1" value="130.9880676887035" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NM4xVtNcnACHajbxat6weNwqdG" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.rust.reset.selective.auto.import": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
+    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
+    "org.rust.first.attach.projects": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="Run" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+      <option name="command" value="run --package untitled --bin untitled" />
+      <option name="workingDirectory" value="file://$PROJECT_DIR$" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="CargoCommandRunConfiguration" factoryName="Cargo Command">
+      <option name="command" value="run" />
+      <envs />
+      <option name="emulateTerminal" value="true" />
+      <option name="channel" value="DEFAULT" />
+      <option name="requiredFeatures" value="true" />
+      <option name="allFeatures" value="false" />
+      <option name="withSudo" value="false" />
+      <option name="buildTarget" value="REMOTE" />
+      <option name="backtrace" value="SHORT" />
+      <option name="isRedirectInput" value="false" />
+      <option name="redirectInputPath" value="" />
+      <method v="2">
+        <option name="CARGO.BUILD_TASK_PROVIDER" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="RustProjectSettings">
+    <option name="toolchainHomeDirectory" value="$PROJECT_DIR$/../CaiDatPM/multi ai chat desktop/tools/Rust/cargo/bin" />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="96599804-fefe-4102-b5ec-27f7e0e452f4" name="Changes" comment="" />
+      <created>1797043848967</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797043848967</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
